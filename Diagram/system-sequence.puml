@@ -1,23 +1,23 @@
 @startuml
 
 actor actor
-boundary "Interface(REST API)" as Iface
+boundary "Interface(REST)" as Iface
 participant "API Server" as apiserver
 database Database as db
 participant Storage as Storage
-queue RabbitMQ
+queue MessageQueue
 participant Worker
 
 actor -> Iface: Upload video file
 Iface -> "API Server" as apiserver: Query
 "API Server" as apiserver -> db: Save task, metadata, worker
 "API Server" as apiserver -> Storage: Save raw video
-"API Server" as apiserver -> RabbitMQ: Publish task
-RabbitMQ -> Worker : Task subscribed by worker
+"API Server" as apiserver -> MessageQueue: Publish task
+MessageQueue -> Worker : Task subscribed by worker
 
-RabbitMQ <- Worker : Publish finished
+MessageQueue <- Worker : Publish finished
 Storage <- Worker : Save processed file
-"API Server" as apiserver <- RabbitMQ: Subsribe
+"API Server" as apiserver <- MessageQueue: Subsribe
 "API Server" as apiserver -> db: Update task & worker status
 
 @enduml

@@ -1,0 +1,51 @@
+@startuml
+
+node "API Server" {
+    interface "Storage Server Interface" as StorageInt
+    interface "Database Interface" as DbInt
+    interface "Message Broker Interface" as MQInt
+
+    component "Source Inspector" as SI
+    component "Task Scheduler" as TS
+    component "Worker Controller" as WC
+
+
+    SI --> StorageInt
+    SI --> DbInt
+    SI - TS
+
+    TS --> DbInt
+    TS <--> MQInt
+    TS - WC
+
+
+
+    WC --> DbInt
+    WC <--> MQInt
+
+}
+
+node "Message Broker (RabbitMQ)" as RMQ
+
+node "Storage Server (NGINX)" as Storage
+
+node "Worker 1" as Wrk1
+node "Worker 2" as Wrk2
+node "Worker N" as WrkN
+
+database "Database (pgsql)" as PG
+
+
+MQInt <--> RMQ
+
+RMQ <--> Wrk1
+RMQ <--> Wrk2
+RMQ <--> WrkN
+
+Storage <--> WrkN
+Storage <--> Wrk2
+Storage <--> Wrk1
+
+StorageInt --> Storage
+DbInt --> PG
+@enduml

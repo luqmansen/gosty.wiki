@@ -1,0 +1,35 @@
+@startuml
+
+component "API Server" {
+  interface "Server Interface (REST/GRPC)" as ServerInt
+  interface "Storage Server Interface" as StorageInt
+  interface "Cluster Interface" as ClusterInt
+  interface "Database Interface" as DbInt
+  interface "Message Broker Interface" as MQInt
+
+  component "Source Inspector" as SI
+  component "Task Scheduler" as TS
+  component "Worker Controller" as WC
+}
+
+
+ServerInt -right-> SI
+ServerInt -right-> TS
+ServerInt --> WC
+
+SI --> StorageInt
+SI --> DbInt
+SI - TS
+
+TS --> DbInt
+TS <--> MQInt
+TS - WC
+
+
+
+WC --> DbInt
+WC <--> MQInt
+WC --> ClusterInt
+
+
+@enduml

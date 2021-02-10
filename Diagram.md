@@ -1,7 +1,14 @@
-System Overview
+#### System Overview
 
-![overview](./Diagram/sys-design-overview.png)
+![overview](./out/Diagram/sys-design-overview.png)
 
-Sequence Diagram
+#### System overview (UML version)
+![uml version](./out/Diagram/system-component/system-component.png)
 
-![sequence diagram](./Diagram/system-sequence.png)
+#### API Server Component Diagram
+
+![apiserver comp diagram](./out/Diagram/apiserver-component/apiserver-component.png)
+
+#### Sequence Diagram
+
+![sequence diagram](./out/Diagram/system-sequence/system-sequence.png)
