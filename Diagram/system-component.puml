@@ -10,13 +10,13 @@ node "API Server" {
     component "Worker Controller" as WC
 
 
-    SI --> StorageInt
+    SI <--> StorageInt
     SI --> DbInt
-    SI - TS
+    ' SI - TS
 
     TS --> DbInt
     TS <--> MQInt
-    TS - WC
+    ' TS - WC
 
 
 
@@ -25,25 +25,22 @@ node "API Server" {
 
 }
 
-node "Message Broker (RabbitMQ)" as RMQ
+node "Message Broker\n(RabbitMQ)" as RMQ
 
-node "Storage Server (NGINX)" as Storage
+node "Storage Server\n(NGINX)" as Storage
 
 node "Worker 1" as Wrk1
-node "Worker 2" as Wrk2
 node "Worker N" as WrkN
 
-database "Database (pgsql)" as PG
+database "Database\n(PGSQL)" as PG
 
 
 MQInt <--> RMQ
 
 RMQ <--> Wrk1
-RMQ <--> Wrk2
 RMQ <--> WrkN
 
 Storage <--> WrkN
-Storage <--> Wrk2
 Storage <--> Wrk1
 
 StorageInt --> Storage

@@ -19,11 +19,11 @@ ServerInt --> WC
 
 SI --> StorageInt
 SI --> DbInt
-SI - TS
+SI -> TS
 
 TS --> DbInt
 TS <--> MQInt
-TS - WC
+TS <-> WC
 
 
 

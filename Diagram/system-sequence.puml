@@ -10,14 +10,17 @@ participant Worker
 
 actor -> Iface: Upload video file
 Iface -> "API Server" as apiserver: Query
-"API Server" as apiserver -> db: Save task, metadata, worker
-"API Server" as apiserver -> Storage: Save raw video
-"API Server" as apiserver -> MessageQueue: Publish task
+apiserver -> db: Save task, metadata, worker
+apiserver -> Storage: Save raw video
+apiserver -> MessageQueue: Publish task
+apiserver -> Iface: Queued Task
+Iface -> actor: Response: TaskId
+
 MessageQueue -> Worker : Task subscribed by worker
 
 MessageQueue <- Worker : Publish finished
 Storage <- Worker : Save processed file
-"API Server" as apiserver <- MessageQueue: Subsribe
-"API Server" as apiserver -> db: Update task & worker status
+apiserver <- MessageQueue: Subsribe all queue
+apiserver -> db: Update task & worker status
 
 @enduml
