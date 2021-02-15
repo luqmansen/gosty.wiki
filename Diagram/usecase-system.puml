@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+
+actor "Client / 3rd party system" as fc
+actor "End user client" as sc
+
+rectangle System {
+  ' system capability usecase
+  usecase "Upload video" as UC1
+  usecase "Get task progress" as UC2
+  usecase "Get worker status" as UC3
+  usecase "Scale up worker" as UC4
+  usecase "Scale down Worker" as UC5
+
+  ' end user client usecase
+  usecase "Streaming video" as UC6
+}
+fc --> UC1
+fc --> UC2
+fc --> UC3
+fc --> UC4
+fc --> UC5
+
+sc --> UC6
+@enduml

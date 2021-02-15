@@ -1,6 +1,6 @@
 @startuml
 
-actor actor
+actor client
 boundary "Interface(REST)" as Iface
 participant "API Server" as apiserver
 database Database as db
@@ -8,13 +8,13 @@ participant Storage as Storage
 queue MessageQueue
 participant Worker
 
-actor -> Iface: Upload video file
+client -> Iface: Upload video file
 Iface -> "API Server" as apiserver: Query
 apiserver -> db: Save task, metadata, worker
 apiserver -> Storage: Save raw video
 apiserver -> MessageQueue: Publish task
 apiserver -> Iface: Queued Task
-Iface -> actor: Response: TaskId
+Iface -> client: Response: TaskId
 
 MessageQueue -> Worker : Task subscribed by worker
 
