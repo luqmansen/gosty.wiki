@@ -1,0 +1,75 @@
+@startuml
+
+node "Client App" as clientApp
+
+' cloud "Storage" {
+
+'     file "Kubernetes Local Persistent Volume" as cloudstorage
+
+' }
+
+node "Kubernetes Cluster" {
+    component "API Server Service" as APIServerService
+    component "File Server Service" as fileServerService
+    
+    component "Message Broker Service" as mbService
+    component "Database Service" as dbService
+
+
+    component "Ingress" as Ingress
+
+
+    node "Node 1" {
+        component "API Server" as apiserver
+        component "File Server" as fileserver
+
+
+        component "RabbitMQ" as rabbit
+        component "Mongodb" as mongodb
+
+        component "Worker X" as worker1
+        ' component "Worker ..." as worker2
+
+
+        ' component "Statefulset Fileserver" as fileserver{
+        '     file "Persistent Storage 2GB" as persistent1
+        '     node "fileserver-pod" as fspod
+        '     file "Claim 2GB" as file1
+        ' }
+
+
+    }
+
+
+
+}
+
+clientApp -right-> Ingress: REST API
+Ingress -down-> fileServerService : fileserver.gosty.com
+Ingress -down-> APIServerService : api.gosty.com
+' Ingress --> mbService : rabbit.gosty.com
+' Ingress --> dbService : mongo.gosty.com
+
+
+
+fileServerService <--> worker1
+' fileServerService <--> worker2
+fileServerService <--> apiserver
+fileServerService <--> fileserver
+
+apiserver -left-> APIServerService
+apiserver --> mbService
+apiserver --> dbService
+
+mbService --> rabbit
+dbService --> mongodb
+
+worker1 --> mbService
+' worker2 --> mbService
+
+
+' file1 --> persistent1
+' fspod --> file1
+' persistent1 --> cloudstorage
+
+@enduml

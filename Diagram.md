@@ -16,4 +16,4 @@
 
 #### Use case diagram
 
-![Usecase diagram](./out/Diagram/usecase-system/usecase-system.png)  aaa
+![Usecase diagram](./out/Diagram/usecase-system/usecase-system.png)
