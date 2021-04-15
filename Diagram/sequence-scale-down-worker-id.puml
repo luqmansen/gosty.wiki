@@ -1,0 +1,15 @@
+@startuml
+
+actor client
+boundary "Interface(REST)" as Iface
+participant "API Server" as apiserver
+participant "Kubeernetes\nAPI Server" as kubeapiserver
+
+client -> Iface: <i>Request Endpoint</i>
+Iface -> "API Server" as apiserver: Query ke apiserver
+apiserver -> kubeapiserver: <i>Scale down worker
+apiserver <- kubeapiserver: Respons 
+apiserver -> Iface: Data informasi status worker
+Iface -> client: Respons data\n informasi <i>Worker
+
+@enduml

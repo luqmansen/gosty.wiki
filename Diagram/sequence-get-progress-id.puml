@@ -1,0 +1,14 @@
+@startuml
+
+actor client
+boundary "Interface(REST)" as Iface
+participant "API Server" as apiserver
+database Database as db
+
+client -> Iface: <i>Request Endpoint</i>
+Iface -> "API Server" as apiserver: Query ke apiserver
+apiserver -> db: Ambil data <i>task
+apiserver -> Iface: Data informasi <i>progress
+Iface -> client: Respons data\n informasi <i>Task
+
+@enduml
