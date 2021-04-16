@@ -1,20 +1,17 @@
 @startuml
 
 actor client
-boundary "Interface(REST)" as Iface
 participant "API Server" as apiserver
 database Database as db
 participant Storage as Storage
 queue MessageQueue
 participant Worker
 
-client -> Iface: Unggah file video
-Iface -> "API Server" as apiserver: Query ke \n apiserver
+client -> "API Server" as apiserver:  Unggah file video
 apiserver -> db: Simpan metadata video dan task
 apiserver -> Storage: Simpan file asli video
 apiserver -> MessageQueue: <i>Publish task
-apiserver -> Iface: Task berhasil\n di <i>queue
-Iface -> client: Respons data\n TaskId
+apiserver -> client: Respons data\n Task ID
 
 MessageQueue -> Worker : <i>Task</i> di <i>subscribe</i> \n oleh <i>worker
 
