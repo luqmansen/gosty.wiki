@@ -12,11 +12,7 @@ node "Kubernetes Cluster" {
     component "API Server Service" as APIServerService
     component "File Server Service" as fileServerService
     
-    component "Message Broker Service" as mbService
-    component "Database Service" as dbService
-
-
-    component "Ingress" as Ingress
+    component "GCP Load Balancer" as Ingress
 
 
     node "Node 1" {
@@ -24,19 +20,7 @@ node "Kubernetes Cluster" {
         component "File Server" as fileserver
 
 
-        component "RabbitMQ" as rabbit
-        component "Mongodb" as mongodb
-
         component "Worker X" as worker1
-        ' component "Worker ..." as worker2
-
-
-        ' component "Statefulset Fileserver" as fileserver{
-        '     file "Persistent Storage 2GB" as persistent1
-        '     node "fileserver-pod" as fspod
-        '     file "Claim 2GB" as file1
-        ' }
-
 
     }
 
@@ -44,27 +28,27 @@ node "Kubernetes Cluster" {
 
 }
 
-clientApp -right-> Ingress: REST API
-Ingress -down-> fileServerService : fileserver.gosty.com
-Ingress -down-> APIServerService : api.gosty.com
-' Ingress --> mbService : rabbit.gosty.com
-' Ingress --> dbService : mongo.gosty.com
+node "MongoDB Atlas" as mat {
 
+}
+
+node "CloudAMQP" as amqp {
+
+}
+
+clientApp -right-> Ingress: REST API
+Ingress -down-> fileServerService
+Ingress -down-> APIServerService 
 
 
 fileServerService <--> worker1
-' fileServerService <--> worker2
 fileServerService <--> apiserver
 fileServerService <--> fileserver
 
 apiserver -left-> APIServerService
-apiserver --> mbService
-apiserver --> dbService
-
-mbService --> rabbit
-dbService --> mongodb
-
-worker1 --> mbService
+apiserver --> amqp
+apiserver --> mat
+worker1 --> amqp
 ' worker2 --> mbService
 
 
