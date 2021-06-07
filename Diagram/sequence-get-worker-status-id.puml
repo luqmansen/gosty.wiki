@@ -1,0 +1,12 @@
+@startuml
+
+actor client
+participant "API Server" as apiserver
+database Database as db
+
+client -> "API Server" as apiserver: Query ke apiserver
+apiserver -> db: Query data <i>worker
+apiserver <- db: Data <i>worker
+apiserver -> client: Data informasi <i>worker
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+
+actor client
+participant "API Server" as apiserver
+database Database as db
+participant Storage as Storage
+queue MessageQueue
+participant Worker
+
+client -> "API Server" as apiserver:  Unggah file video
+apiserver -> db: Simpan metadata video dan task
+apiserver -> Storage: Simpan file asli video
+apiserver -> MessageQueue: <i>Publish task
+apiserver -> client: Respons data\n Task ID
+
+MessageQueue -> Worker : <i>Task</i> di <i>subscribe</i> \n oleh <i>worker
+
+MessageQueue <- Worker : <i>Publish task</i> kembali ke\n <i>Message Queue
+Storage <- Worker : Simpan file hasil pemrosesan
+apiserver <- MessageQueue: Subsribe ke semua <i>queue
+apiserver -> db: <i>Update task & worker status
+
+@enduml

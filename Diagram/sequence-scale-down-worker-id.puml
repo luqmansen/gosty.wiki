@@ -1,0 +1,12 @@
+@startuml
+
+actor client
+participant "API Server" as apiserver
+participant "Kubernetes\nAPI Server" as kubeapiserver
+
+client -> "API Server" as apiserver: Query ke apiserver
+apiserver -> kubeapiserver: <i>Scale down worker
+apiserver <- kubeapiserver: Respons 
+apiserver -> client: Data informasi status worker
+
+@enduml
