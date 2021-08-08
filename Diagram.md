@@ -2,8 +2,12 @@
 
 ![overview](./out/Diagram/sys-design-overview.png)
 
-#### System overview (UML version)
-![uml version](./out/Diagram/system-component/system-component.png)
+<!-- #### System overview (UML version)
+![uml version](./out/Diagram/system-component/system-component.png) -->
+
+#### Deployment Diagram
+![uml version](./out/Diagram/deployment/deployment.png)
+
 
 #### API Server Component Diagram
 

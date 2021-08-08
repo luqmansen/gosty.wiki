@@ -1,0 +1,20 @@
+@startuml
+left to right direction
+
+actor "<i>Client" as fc
+
+rectangle Sistem {
+  usecase "Mengunggah video" as UC1
+  usecase "Mengambil progress <i>task" as UC2
+  usecase "Mengambil status <i>worker" as UC3
+  usecase "Menaikan jumlah <i>worker" as UC4
+  usecase "Menurunkan jumlah <i>worker" as UC5
+  usecase "<i>Streaming</i> video" as UC6
+}
+fc --> UC1
+fc --> UC2
+fc --> UC3
+fc --> UC4
+fc --> UC5
+fc --> UC6
+@enduml

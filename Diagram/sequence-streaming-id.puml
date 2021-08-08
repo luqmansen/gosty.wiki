@@ -1,0 +1,15 @@
+@startuml
+
+actor client
+participant "API Server" as apiserver
+database Database as db
+participant "Media\nServer" as Storage
+
+client -> apiserver: Request video <i>playlist
+apiserver -> db: Query informasi <i>playlist
+apiserver <- db: data informasi <i>playlist
+apiserver -> client: Respons informasi <i>playlist
+client -> Storage: Request berkas video
+client <- Storage: Berkas Video
+
+@enduml

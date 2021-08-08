@@ -1,0 +1,44 @@
+@startuml
+
+node "Client App" as clientApp
+
+node "Kubernetes Cluster" {
+    component "API Server Service" as APIServerService
+    component "File Server Service" as fileServerService
+    
+    component "GCP Load Balancer" as Ingress
+
+
+    node "Node 1" {
+        component "API Server" as apiserver
+        component "File Server" as fileserver
+
+
+        component "Worker X" as worker1
+
+    }
+}
+
+node "MongoDB Atlas" as mat {
+    
+}
+
+node "CloudAMQP" as amqp {
+
+}
+
+clientApp -right-> Ingress: REST API
+Ingress -down-> fileServerService
+Ingress -down-> APIServerService 
+
+
+fileServerService <--> worker1
+fileServerService <--> apiserver
+fileServerService <--> fileserver
+
+apiserver -left-> APIServerService
+apiserver --> amqp
+apiserver --> mat
+worker1 --> amqp
+
+@enduml
