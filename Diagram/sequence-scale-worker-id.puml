@@ -6,8 +6,8 @@ participant "API Server" as apiserver
 participant "Kubernetes\nAPI Server" as kubeapiserver
 
 
-client -> "API Server" as apiserver: Request scale up worker
-apiserver -> kubeapiserver: <i>Scale up worker
+client -> "API Server" as apiserver: <i>Request</i> jumlah <i>worker</i> yang diinginkan
+apiserver -> kubeapiserver: <i>Request Scale Deployment
 apiserver <- kubeapiserver: Respons 
 apiserver -> client: Data informasi status worker
 
