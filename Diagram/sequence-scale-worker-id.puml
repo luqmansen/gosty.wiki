@@ -4,11 +4,13 @@ actor client
 
 participant "API Server" as apiserver
 participant "Kubernetes\nAPI Server" as kubeapiserver
-
+database Database as db
 
 client -> "API Server" as apiserver: <i>Request</i> jumlah <i>worker</i> yang diinginkan
 apiserver -> kubeapiserver: <i>Request Scale Deployment
-apiserver <- kubeapiserver: Respons 
+apiserver <- kubeapiserver: Respons
+apiserver -> db: Perbarui informasi worker 
+apiserver <- db: Respons
 apiserver -> client: Data informasi status worker
 
 

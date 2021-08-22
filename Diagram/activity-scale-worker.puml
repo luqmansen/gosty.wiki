@@ -1,0 +1,32 @@
+@startuml
+
+|#White|Aktor|
+start
+:Memasukan Jumlah Worker yang\n Diinginkan ke Form;
+
+|#Cyan|Sistem|
+
+:Melakukan request ke\nKubernetes Server; 
+
+|#LightBlue|Kubernetes|
+:Melakukan Scaling \nDeployment Worker; 
+
+|#Pink|Worker|
+:Worker Dimulai;
+:Worker Mengirim Info Ke Sistem;
+
+|#Cyan|Sistem|
+
+:Sistem Menyimpan informasi \nworker baru di Basis Data;
+
+|#LightGreen|Basis Data|
+:Data Disimpan;
+
+|#Cyan|Sistem|
+
+:Sistem mengembalikan respon ke Aktor;
+
+|#White|Aktor|
+:Selesai;
+stop
+@enduml
