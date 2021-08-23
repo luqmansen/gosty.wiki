@@ -5,11 +5,14 @@ participant "API Server" as apiserver
 database Database as db
 participant "Media\nServer" as Storage
 
+autoactivate on
+
 client -> apiserver: Request video <i>playlist
 apiserver -> db: Query informasi <i>playlist
-apiserver <- db: data informasi <i>playlist
-apiserver -> client: Respons informasi <i>playlist
+return Data informasi Alamat\n Berkas Video
+return Respons informasi Alamat\n Berkas Video
+
 client -> Storage: Request berkas video
-client <- Storage: Berkas Video
+return Respons Berkas Video 
 
 @enduml

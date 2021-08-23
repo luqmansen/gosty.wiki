@@ -3,10 +3,10 @@
 actor client
 participant "API Server" as apiserver
 database Database as db
-
+autoactivate on
 client -> "API Server" as apiserver: Query ke apiserver
 apiserver -> db: Query data <i>worker
-apiserver <- db: Data <i>worker
-apiserver -> client: Data informasi <i>worker
+return Data <i>worker
+return Data informasi <i>worker
 
 @enduml

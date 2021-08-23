@@ -7,17 +7,21 @@ participant Storage as Storage
 queue MessageQueue
 participant Worker
 
+
 client -> "API Server" as apiserver:  Unggah file video
+activate apiserver
 apiserver -> db: Simpan metadata video dan task
 apiserver -> Storage: Simpan file asli video
 apiserver -> MessageQueue: <i>Publish task
-apiserver -> client: Respons data\n Task ID
+return Respons data\n Task ID
 
-MessageQueue -> Worker : <i>Task</i> di <i>subscribe</i> \n oleh <i>worker
-
-MessageQueue <- Worker : <i>Publish task</i> kembali ke\n <i>Message Queue
+MessageQueue -> Worker : <i>Task</i> Dikirim ke <i>worker
+activate Worker
+Worker -> Worker : Mengerjakan \nTask Transcoding
 Storage <- Worker : Simpan file hasil pemrosesan
-apiserver <- MessageQueue: Subsribe ke semua <i>queue
+return <i>Publish task</i> kembali ke\n <i>Message Queue
+
+MessageQueue -> apiserver : Info Task Selesai
 apiserver -> db: <i>Update task & worker status
 
 @enduml
